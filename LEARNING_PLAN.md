@@ -26,7 +26,7 @@ cargo clippy -- -D warnings  # Check for idiomatic Rust & lint warnings
 | **Phase 4** | Collections & Error Handling | ✅ Completed | `src/phase_04_collections_errors/` |
 | **Phase 5** | Generics, Traits & Lifetimes | ✅ Completed | `src/phase_05_generics_traits/` |
 | **Phase 6** | Functional Rust & Iterators | ✅ Completed | `src/phase_06_functional_iterators/` |
-| **Phase 7** | Smart Pointers, Testing & Modules | ⏳ Upcoming | `src/phase_07_smart_pointers_testing/` |
+| **Phase 7** | Smart Pointers, Testing & Modules | ✅ Completed | `src/phase_07_smart_pointers_testing/` |
 | **Phase 8** | Concurrency, Async & Advanced Rust | ⏳ Upcoming | `src/phase_08_concurrency_async/` |
 
 ---
@@ -67,11 +67,12 @@ cargo clippy -- -D warnings  # Check for idiomatic Rust & lint warnings
 - `src/phase_06_functional_iterators/combinators.rs` — `map`, `filter`, `filter_map`, `fold`, `find`, `any`, `all`, and `collect` (`Vec`, `HashMap`, `Result`)
 - `src/phase_06_functional_iterators/zero_cost_abstractions.rs` — Iterator chains (`zip`, `windows`) vs. manual index loops
 
-### Phase 7: Smart Pointers, Testing & Project Organization ⏳
-- `Box<T>` (heap allocation & recursive types)
-- `Rc<T>` & `RefCell<T>` (single-threaded shared ownership & interior mutability)
-- `Arc<T>` & `Mutex<T>` (thread-safe shared state)
-- Unit tests, integration tests (`tests/`), and documentation tests (`///`)
+### Phase 7: Smart Pointers, Testing & Project Organization ✅
+- `src/lib.rs` + `tests/phase_07_integration.rs` — Library/binary crate split enabling integration & doc tests
+- `src/phase_07_smart_pointers_testing/box_and_recursive_types.rs` — `Box<T>` heap allocation and recursive `IntList`
+- `src/phase_07_smart_pointers_testing/rc_and_refcell.rs` — `Rc<T>` shared ownership and `RefCell<T>` interior mutability (`SharedLog`)
+- `src/phase_07_smart_pointers_testing/arc_and_mutex.rs` — Thread-safe `Arc<Mutex<T>>` counter across `std::thread::spawn`
+- `src/phase_07_smart_pointers_testing/testing_and_docs.rs` — Unit tests, integration tests (`tests/`), and runnable `///` doc tests
 
 ### Phase 8: Concurrency, Async & Advanced Rust ⏳
 - Spawning OS threads (`std::thread::spawn`) and `mpsc` channels
@@ -85,4 +86,4 @@ cargo clippy -- -D warnings  # Check for idiomatic Rust & lint warnings
 ## How to Continue on Your New PC
 1. Open the `rust_learning` folder in your editor/IDE.
 2. Run `cargo test` to verify all existing lessons pass.
-3. Ask your AI assistant: *"Continue with Phase 7 from `LEARNING_PLAN.md`"*!
+3. Ask your AI assistant: *"Continue with Phase 8 from `LEARNING_PLAN.md`"*!
