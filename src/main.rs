@@ -3,17 +3,28 @@
 //! Usage:
 //! - `cargo run`       -> runs all available phases
 //! - `cargo run -- 1`  -> runs only Phase 1
+//! - `cargo run -- 2`  -> runs only Phase 2
+//! - `cargo run -- 3`  -> runs only Phase 3
 //! - `cargo test`      -> runs unit tests across all lessons
 
 mod phase_01_basics;
+mod phase_02_ownership;
+mod phase_03_structs_enums;
 
 fn main() {
     let selected_phase = std::env::args().nth(1);
 
     match selected_phase.as_deref() {
-        Some("1") | None => phase_01_basics::run_all(),
+        Some("1") => phase_01_basics::run_all(),
+        Some("2") => phase_02_ownership::run_all(),
+        Some("3") => phase_03_structs_enums::run_all(),
+        None => {
+            phase_01_basics::run_all();
+            phase_02_ownership::run_all();
+            phase_03_structs_enums::run_all();
+        }
         Some(other) => {
-            eprintln!("Unknown phase '{other}'. Available phases: 1");
+            eprintln!("Unknown phase '{other}'. Available phases: 1, 2, 3");
             std::process::exit(1);
         }
     }
