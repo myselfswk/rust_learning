@@ -23,11 +23,11 @@ cargo clippy -- -D warnings  # Check for idiomatic Rust & lint warnings
 | **Phase 1** | Basics & Control Flow | ✅ Completed | `src/phase_01_basics/` |
 | **Phase 2** | Ownership, Borrowing & Slices | ✅ Completed | `src/phase_02_ownership/` |
 | **Phase 3** | Structs, Enums & Algebraic Data Types | ✅ Completed | `src/phase_03_structs_enums/` |
-| **Phase 4** | Collections & Error Handling | ⏳ Upcoming | `src/phase_04_collections_errors/` |
-| **Phase 5** | Generics, Traits & Lifetimes | ⏳ Upcoming | `src/phase_05_generics_traits/` |
-| **Phase 6** | Functional Rust & Iterators | ⏳ Upcoming | `src/phase_06_functional_iterators/` |
-| **Phase 7** | Smart Pointers, Testing & Modules | ⏳ Upcoming | `src/phase_07_smart_pointers_testing/` |
-| **Phase 8** | Concurrency, Async & Advanced Rust | ⏳ Upcoming | `src/phase_08_concurrency_async/` |
+| **Phase 4** | Collections & Error Handling | ✅ Completed | `src/phase_04_collections_errors/` |
+| **Phase 5** | Generics, Traits & Lifetimes | ✅ Completed | `src/phase_05_generics_traits/` |
+| **Phase 6** | Functional Rust & Iterators | ✅ Completed | `src/phase_06_functional_iterators/` |
+| **Phase 7** | Smart Pointers, Testing & Modules | ✅ Completed | `src/phase_07_smart_pointers_testing/` |
+| **Phase 8** | Concurrency, Async & Advanced Rust | ✅ Completed | `src/phase_08_concurrency_async/` |
 
 ---
 
@@ -49,41 +49,40 @@ cargo clippy -- -D warnings  # Check for idiomatic Rust & lint warnings
 - `src/phase_03_structs_enums/enums_and_adt.rs` — Enums with attached data, enum methods, exhaustive `match` destructuring
 - `src/phase_03_structs_enums/option_and_result.rs` — `Option<T>` (no `null` in Rust), `Result<T, E>`, combinators, `let ... else`, `?` propagation
 
-### Phase 4: Collections & Error Handling ⏳
-- `Vec<T>`, `String` vs. `&str` (UTF-8 internals), `HashMap<K, V>`, `HashSet<T>`, entry API
-- `panic!` vs. recoverable `Result<T, E>`
-- Propagating errors with `?` and converting error types with `From`
-- Custom error enums implementing `std::fmt::Display` and `std::error::Error`
+### Phase 4: Collections & Error Handling ✅
+- `src/phase_04_collections_errors/vectors_and_strings.rs` — `Vec<T>`, safe `.get()` indexing, `String` vs. `&str` (UTF-8 byte vs. `char` internals)
+- `src/phase_04_collections_errors/maps_and_sets.rs` — `HashMap<K, V>`, `HashSet<T>`, entry API (`or_insert`), set operations
+- `src/phase_04_collections_errors/panic_vs_result.rs` — `panic!` vs. recoverable `Result<T, E>`, `?` propagation, `From` error conversions
+- `src/phase_04_collections_errors/custom_errors.rs` — Custom error enums implementing `std::fmt::Display`, `std::error::Error` (`source()`), and `From`
 
-### Phase 5: Generics, Traits & Lifetimes ⏳
-- Generic functions, structs, and enums (`<T>`)
-- Defining and implementing Traits (Rust's interfaces)
-- Trait bounds (`T: Display + Clone`), `where` clauses, `impl Trait`
-- Essential standard traits: `Debug`, `Display`, `PartialEq`, `Default`, `From`/`Into`
-- Explicit lifetime annotations (`'a`) and how the borrow checker validates references
+### Phase 5: Generics, Traits & Lifetimes ✅
+- `src/phase_05_generics_traits/generics.rs` — Generic functions (`largest<T: PartialOrd>`), structs (`Point<T, U>` + specialized `impl`), and enums (`ApiResponse<T>`)
+- `src/phase_05_generics_traits/traits_and_bounds.rs` — Defining `Summarizable` with default methods, `impl Trait`, trait bounds, and `where` clauses
+- `src/phase_05_generics_traits/standard_traits.rs` — `Debug`, `Display`, `PartialEq`, `Default` (`..Default::default()`), and `From`/`Into`
+- `src/phase_05_generics_traits/lifetimes.rs` — Explicit `'a` lifetimes in functions (`longest<'a>`) and structs (`Excerpt<'a>`), elision rules, and `'static`
 
-### Phase 6: Functional Rust & Iterators ⏳
-- Closures (`|x| x + 1`) and capture traits (`Fn`, `FnMut`, `FnOnce`)
-- The `Iterator` trait and lazy evaluation
-- Combinators: `map`, `filter`, `fold`, `find`, `any`, `all`, `collect`
-- Zero-cost abstractions vs. manual index loops
+### Phase 6: Functional Rust & Iterators ✅
+- `src/phase_06_functional_iterators/closures_and_capture.rs` — Closures (`|x| x + 1`), `Fn`, `FnMut`, `FnOnce`, and `move` captures
+- `src/phase_06_functional_iterators/iterator_trait_and_laziness.rs` — Custom `Iterator` (`Countdown`), `.iter()`/`.iter_mut()`/`.into_iter()`, and lazy evaluation
+- `src/phase_06_functional_iterators/combinators.rs` — `map`, `filter`, `filter_map`, `fold`, `find`, `any`, `all`, and `collect` (`Vec`, `HashMap`, `Result`)
+- `src/phase_06_functional_iterators/zero_cost_abstractions.rs` — Iterator chains (`zip`, `windows`) vs. manual index loops
 
-### Phase 7: Smart Pointers, Testing & Project Organization ⏳
-- `Box<T>` (heap allocation & recursive types)
-- `Rc<T>` & `RefCell<T>` (single-threaded shared ownership & interior mutability)
-- `Arc<T>` & `Mutex<T>` (thread-safe shared state)
-- Unit tests, integration tests (`tests/`), and documentation tests (`///`)
+### Phase 7: Smart Pointers, Testing & Project Organization ✅
+- `src/lib.rs` + `tests/phase_07_integration.rs` — Library/binary crate split enabling integration & doc tests
+- `src/phase_07_smart_pointers_testing/box_and_recursive_types.rs` — `Box<T>` heap allocation and recursive `IntList`
+- `src/phase_07_smart_pointers_testing/rc_and_refcell.rs` — `Rc<T>` shared ownership and `RefCell<T>` interior mutability (`SharedLog`)
+- `src/phase_07_smart_pointers_testing/arc_and_mutex.rs` — Thread-safe `Arc<Mutex<T>>` counter across `std::thread::spawn`
+- `src/phase_07_smart_pointers_testing/testing_and_docs.rs` — Unit tests, integration tests (`tests/`), and runnable `///` doc tests
 
-### Phase 8: Concurrency, Async & Advanced Rust ⏳
-- Spawning OS threads (`std::thread::spawn`) and `mpsc` channels
-- `Send` and `Sync` marker traits
-- `async` / `await` and `Future` fundamentals
-- Declarative macros (`macro_rules!`)
-- Safe abstractions over `unsafe` Rust
+### Phase 8: Concurrency, Async & Advanced Rust ✅
+- `src/phase_08_concurrency_async/threads_and_channels.rs` — `std::thread::spawn`, `mpsc` channels, and `Send` / `Sync` marker traits
+- `src/phase_08_concurrency_async/async_and_futures.rs` — `async` / `.await`, custom `Future` (`CountdownFuture`), and a minimal `std` `block_on` poller
+- `src/phase_08_concurrency_async/declarative_macros.rs` — Declarative `macro_rules!` (`string_map!` and variadic `max_of!`)
+- `src/phase_08_concurrency_async/unsafe_abstractions.rs` — Safe `safe_split_at_mut` abstraction over `unsafe` raw pointer slicing with `// SAFETY:` invariants
 
 ---
 
 ## How to Continue on Your New PC
 1. Open the `rust_learning` folder in your editor/IDE.
 2. Run `cargo test` to verify all existing lessons pass.
-3. Ask your AI assistant: *"Continue with Phase 4 from `LEARNING_PLAN.md`"*!
+3. All 8 phases are complete! Run `cargo run` to execute the full curriculum or `cargo test` to run all unit, integration, and doc tests.
