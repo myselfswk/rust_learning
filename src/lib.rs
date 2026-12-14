@@ -10,3 +10,4 @@ pub mod phase_04_collections_errors;
 pub mod phase_05_generics_traits;
 pub mod phase_06_functional_iterators;
 pub mod phase_07_smart_pointers_testing;
+pub mod phase_08_concurrency_async;

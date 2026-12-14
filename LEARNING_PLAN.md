@@ -27,7 +27,7 @@ cargo clippy -- -D warnings  # Check for idiomatic Rust & lint warnings
 | **Phase 5** | Generics, Traits & Lifetimes | ✅ Completed | `src/phase_05_generics_traits/` |
 | **Phase 6** | Functional Rust & Iterators | ✅ Completed | `src/phase_06_functional_iterators/` |
 | **Phase 7** | Smart Pointers, Testing & Modules | ✅ Completed | `src/phase_07_smart_pointers_testing/` |
-| **Phase 8** | Concurrency, Async & Advanced Rust | ⏳ Upcoming | `src/phase_08_concurrency_async/` |
+| **Phase 8** | Concurrency, Async & Advanced Rust | ✅ Completed | `src/phase_08_concurrency_async/` |
 
 ---
 
@@ -74,16 +74,15 @@ cargo clippy -- -D warnings  # Check for idiomatic Rust & lint warnings
 - `src/phase_07_smart_pointers_testing/arc_and_mutex.rs` — Thread-safe `Arc<Mutex<T>>` counter across `std::thread::spawn`
 - `src/phase_07_smart_pointers_testing/testing_and_docs.rs` — Unit tests, integration tests (`tests/`), and runnable `///` doc tests
 
-### Phase 8: Concurrency, Async & Advanced Rust ⏳
-- Spawning OS threads (`std::thread::spawn`) and `mpsc` channels
-- `Send` and `Sync` marker traits
-- `async` / `await` and `Future` fundamentals
-- Declarative macros (`macro_rules!`)
-- Safe abstractions over `unsafe` Rust
+### Phase 8: Concurrency, Async & Advanced Rust ✅
+- `src/phase_08_concurrency_async/threads_and_channels.rs` — `std::thread::spawn`, `mpsc` channels, and `Send` / `Sync` marker traits
+- `src/phase_08_concurrency_async/async_and_futures.rs` — `async` / `.await`, custom `Future` (`CountdownFuture`), and a minimal `std` `block_on` poller
+- `src/phase_08_concurrency_async/declarative_macros.rs` — Declarative `macro_rules!` (`string_map!` and variadic `max_of!`)
+- `src/phase_08_concurrency_async/unsafe_abstractions.rs` — Safe `safe_split_at_mut` abstraction over `unsafe` raw pointer slicing with `// SAFETY:` invariants
 
 ---
 
 ## How to Continue on Your New PC
 1. Open the `rust_learning` folder in your editor/IDE.
 2. Run `cargo test` to verify all existing lessons pass.
-3. Ask your AI assistant: *"Continue with Phase 8 from `LEARNING_PLAN.md`"*!
+3. All 8 phases are complete! Run `cargo run` to execute the full curriculum or `cargo test` to run all unit, integration, and doc tests.
