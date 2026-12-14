@@ -25,7 +25,7 @@ cargo clippy -- -D warnings  # Check for idiomatic Rust & lint warnings
 | **Phase 3** | Structs, Enums & Algebraic Data Types | ✅ Completed | `src/phase_03_structs_enums/` |
 | **Phase 4** | Collections & Error Handling | ✅ Completed | `src/phase_04_collections_errors/` |
 | **Phase 5** | Generics, Traits & Lifetimes | ✅ Completed | `src/phase_05_generics_traits/` |
-| **Phase 6** | Functional Rust & Iterators | ⏳ Upcoming | `src/phase_06_functional_iterators/` |
+| **Phase 6** | Functional Rust & Iterators | ✅ Completed | `src/phase_06_functional_iterators/` |
 | **Phase 7** | Smart Pointers, Testing & Modules | ⏳ Upcoming | `src/phase_07_smart_pointers_testing/` |
 | **Phase 8** | Concurrency, Async & Advanced Rust | ⏳ Upcoming | `src/phase_08_concurrency_async/` |
 
@@ -61,11 +61,11 @@ cargo clippy -- -D warnings  # Check for idiomatic Rust & lint warnings
 - `src/phase_05_generics_traits/standard_traits.rs` — `Debug`, `Display`, `PartialEq`, `Default` (`..Default::default()`), and `From`/`Into`
 - `src/phase_05_generics_traits/lifetimes.rs` — Explicit `'a` lifetimes in functions (`longest<'a>`) and structs (`Excerpt<'a>`), elision rules, and `'static`
 
-### Phase 6: Functional Rust & Iterators ⏳
-- Closures (`|x| x + 1`) and capture traits (`Fn`, `FnMut`, `FnOnce`)
-- The `Iterator` trait and lazy evaluation
-- Combinators: `map`, `filter`, `fold`, `find`, `any`, `all`, `collect`
-- Zero-cost abstractions vs. manual index loops
+### Phase 6: Functional Rust & Iterators ✅
+- `src/phase_06_functional_iterators/closures_and_capture.rs` — Closures (`|x| x + 1`), `Fn`, `FnMut`, `FnOnce`, and `move` captures
+- `src/phase_06_functional_iterators/iterator_trait_and_laziness.rs` — Custom `Iterator` (`Countdown`), `.iter()`/`.iter_mut()`/`.into_iter()`, and lazy evaluation
+- `src/phase_06_functional_iterators/combinators.rs` — `map`, `filter`, `filter_map`, `fold`, `find`, `any`, `all`, and `collect` (`Vec`, `HashMap`, `Result`)
+- `src/phase_06_functional_iterators/zero_cost_abstractions.rs` — Iterator chains (`zip`, `windows`) vs. manual index loops
 
 ### Phase 7: Smart Pointers, Testing & Project Organization ⏳
 - `Box<T>` (heap allocation & recursive types)
@@ -85,4 +85,4 @@ cargo clippy -- -D warnings  # Check for idiomatic Rust & lint warnings
 ## How to Continue on Your New PC
 1. Open the `rust_learning` folder in your editor/IDE.
 2. Run `cargo test` to verify all existing lessons pass.
-3. Ask your AI assistant: *"Continue with Phase 6 from `LEARNING_PLAN.md`"*!
+3. Ask your AI assistant: *"Continue with Phase 7 from `LEARNING_PLAN.md`"*!
