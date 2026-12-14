@@ -23,7 +23,7 @@ cargo clippy -- -D warnings  # Check for idiomatic Rust & lint warnings
 | **Phase 1** | Basics & Control Flow | ✅ Completed | `src/phase_01_basics/` |
 | **Phase 2** | Ownership, Borrowing & Slices | ✅ Completed | `src/phase_02_ownership/` |
 | **Phase 3** | Structs, Enums & Algebraic Data Types | ✅ Completed | `src/phase_03_structs_enums/` |
-| **Phase 4** | Collections & Error Handling | ⏳ Upcoming | `src/phase_04_collections_errors/` |
+| **Phase 4** | Collections & Error Handling | ✅ Completed | `src/phase_04_collections_errors/` |
 | **Phase 5** | Generics, Traits & Lifetimes | ⏳ Upcoming | `src/phase_05_generics_traits/` |
 | **Phase 6** | Functional Rust & Iterators | ⏳ Upcoming | `src/phase_06_functional_iterators/` |
 | **Phase 7** | Smart Pointers, Testing & Modules | ⏳ Upcoming | `src/phase_07_smart_pointers_testing/` |
@@ -49,11 +49,11 @@ cargo clippy -- -D warnings  # Check for idiomatic Rust & lint warnings
 - `src/phase_03_structs_enums/enums_and_adt.rs` — Enums with attached data, enum methods, exhaustive `match` destructuring
 - `src/phase_03_structs_enums/option_and_result.rs` — `Option<T>` (no `null` in Rust), `Result<T, E>`, combinators, `let ... else`, `?` propagation
 
-### Phase 4: Collections & Error Handling ⏳
-- `Vec<T>`, `String` vs. `&str` (UTF-8 internals), `HashMap<K, V>`, `HashSet<T>`, entry API
-- `panic!` vs. recoverable `Result<T, E>`
-- Propagating errors with `?` and converting error types with `From`
-- Custom error enums implementing `std::fmt::Display` and `std::error::Error`
+### Phase 4: Collections & Error Handling ✅
+- `src/phase_04_collections_errors/vectors_and_strings.rs` — `Vec<T>`, safe `.get()` indexing, `String` vs. `&str` (UTF-8 byte vs. `char` internals)
+- `src/phase_04_collections_errors/maps_and_sets.rs` — `HashMap<K, V>`, `HashSet<T>`, entry API (`or_insert`), set operations
+- `src/phase_04_collections_errors/panic_vs_result.rs` — `panic!` vs. recoverable `Result<T, E>`, `?` propagation, `From` error conversions
+- `src/phase_04_collections_errors/custom_errors.rs` — Custom error enums implementing `std::fmt::Display`, `std::error::Error` (`source()`), and `From`
 
 ### Phase 5: Generics, Traits & Lifetimes ⏳
 - Generic functions, structs, and enums (`<T>`)
@@ -86,4 +86,4 @@ cargo clippy -- -D warnings  # Check for idiomatic Rust & lint warnings
 ## How to Continue on Your New PC
 1. Open the `rust_learning` folder in your editor/IDE.
 2. Run `cargo test` to verify all existing lessons pass.
-3. Ask your AI assistant: *"Continue with Phase 4 from `LEARNING_PLAN.md`"*!
+3. Ask your AI assistant: *"Continue with Phase 5 from `LEARNING_PLAN.md`"*!
