@@ -1,0 +1,89 @@
+# Rust Learning Curriculum & Implementation Plan
+
+A structured, phase-by-phase guide to learning Rust from fundamentals to advanced systems programming.  
+Each phase lives in its own module under `src/` with teaching comments, runnable examples, and unit tests.
+
+---
+
+## Quick Commands
+
+```zsh
+cargo run               # Run all implemented phases
+cargo run -- 1          # Run only Phase 1 (supports 1, 2, 3...)
+cargo test              # Run all unit tests across all phases
+cargo clippy -- -D warnings  # Check for idiomatic Rust & lint warnings
+```
+
+---
+
+## Progress Overview
+
+| Phase | Topic | Status | Module |
+| :--- | :--- | :--- | :--- |
+| **Phase 1** | Basics & Control Flow | ✅ Completed | `src/phase_01_basics/` |
+| **Phase 2** | Ownership, Borrowing & Slices | ✅ Completed | `src/phase_02_ownership/` |
+| **Phase 3** | Structs, Enums & Algebraic Data Types | ✅ Completed | `src/phase_03_structs_enums/` |
+| **Phase 4** | Collections & Error Handling | ⏳ Upcoming | `src/phase_04_collections_errors/` |
+| **Phase 5** | Generics, Traits & Lifetimes | ⏳ Upcoming | `src/phase_05_generics_traits/` |
+| **Phase 6** | Functional Rust & Iterators | ⏳ Upcoming | `src/phase_06_functional_iterators/` |
+| **Phase 7** | Smart Pointers, Testing & Modules | ⏳ Upcoming | `src/phase_07_smart_pointers_testing/` |
+| **Phase 8** | Concurrency, Async & Advanced Rust | ⏳ Upcoming | `src/phase_08_concurrency_async/` |
+
+---
+
+## Detailed Phase Breakdown
+
+### Phase 1: Basics & Control Flow ✅
+- `src/phase_01_basics/variables_and_types.rs` — `let`, `mut`, `const`, shadowing, scalar types, tuples, arrays
+- `src/phase_01_basics/functions_and_expr.rs` — Statements vs. expressions, implicit returns, early `return`
+- `src/phase_01_basics/control_flow.rs` — `if`/`else` (as expressions), `loop` (break values & labels), `while`, `for`, ranges (`1..4`, `1..=4`)
+- `src/phase_01_basics/pattern_matching.rs` — `match` (exhaustive `switch`), OR patterns (`|`), range patterns, guards (`if`), `if let`, `while let`
+
+### Phase 2: Ownership, Borrowing & Slices ✅
+- `src/phase_02_ownership/ownership_and_moves.rs` — Stack vs. Heap, the 3 ownership rules, move semantics, `Copy` vs. `.clone()`
+- `src/phase_02_ownership/borrowing_and_references.rs` — Shared (`&T`) vs. exclusive mutable (`&mut T`) borrows, aliasing XOR mutability, Non-Lexical Lifetimes (NLL)
+- `src/phase_02_ownership/slices.rs` — String slices (`&str`), array/vector slices (`&[T]`, `&mut [T]`), idiomatic slice parameters
+
+### Phase 3: Structs, Enums & Algebraic Data Types ✅
+- `src/phase_03_structs_enums/structs_and_methods.rs` — Named structs, tuple structs (newtype pattern), struct update syntax, `impl` methods (`Self::new`, `&self`, `&mut self`, `self`)
+- `src/phase_03_structs_enums/enums_and_adt.rs` — Enums with attached data, enum methods, exhaustive `match` destructuring
+- `src/phase_03_structs_enums/option_and_result.rs` — `Option<T>` (no `null` in Rust), `Result<T, E>`, combinators, `let ... else`, `?` propagation
+
+### Phase 4: Collections & Error Handling ⏳
+- `Vec<T>`, `String` vs. `&str` (UTF-8 internals), `HashMap<K, V>`, `HashSet<T>`, entry API
+- `panic!` vs. recoverable `Result<T, E>`
+- Propagating errors with `?` and converting error types with `From`
+- Custom error enums implementing `std::fmt::Display` and `std::error::Error`
+
+### Phase 5: Generics, Traits & Lifetimes ⏳
+- Generic functions, structs, and enums (`<T>`)
+- Defining and implementing Traits (Rust's interfaces)
+- Trait bounds (`T: Display + Clone`), `where` clauses, `impl Trait`
+- Essential standard traits: `Debug`, `Display`, `PartialEq`, `Default`, `From`/`Into`
+- Explicit lifetime annotations (`'a`) and how the borrow checker validates references
+
+### Phase 6: Functional Rust & Iterators ⏳
+- Closures (`|x| x + 1`) and capture traits (`Fn`, `FnMut`, `FnOnce`)
+- The `Iterator` trait and lazy evaluation
+- Combinators: `map`, `filter`, `fold`, `find`, `any`, `all`, `collect`
+- Zero-cost abstractions vs. manual index loops
+
+### Phase 7: Smart Pointers, Testing & Project Organization ⏳
+- `Box<T>` (heap allocation & recursive types)
+- `Rc<T>` & `RefCell<T>` (single-threaded shared ownership & interior mutability)
+- `Arc<T>` & `Mutex<T>` (thread-safe shared state)
+- Unit tests, integration tests (`tests/`), and documentation tests (`///`)
+
+### Phase 8: Concurrency, Async & Advanced Rust ⏳
+- Spawning OS threads (`std::thread::spawn`) and `mpsc` channels
+- `Send` and `Sync` marker traits
+- `async` / `await` and `Future` fundamentals
+- Declarative macros (`macro_rules!`)
+- Safe abstractions over `unsafe` Rust
+
+---
+
+## How to Continue on Your New PC
+1. Open the `rust_learning` folder in your editor/IDE.
+2. Run `cargo test` to verify all existing lessons pass.
+3. Ask your AI assistant: *"Continue with Phase 4 from `LEARNING_PLAN.md`"*!
